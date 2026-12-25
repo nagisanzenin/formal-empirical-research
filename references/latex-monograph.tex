@@ -1,0 +1,112 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.66in,top=0.70in,bottom=0.70in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{tikz}
+
+\setlist{nosep,leftmargin=1.35em}
+\captionsetup{font=footnotesize,labelfont=bf}
+\setlength{\columnsep}{0.24in}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+
+\definecolor{accent}{HTML}{9A3412}
+\definecolor{deep}{HTML}{1E3A5F}
+\definecolor{ink}{HTML}{18181B}
+\definecolor{muted}{HTML}{52525B}
+\definecolor{boxbg}{HTML}{FAF8F4}
+\definecolor{rulecol}{HTML}{D6D3CD}
+\definecolor{good}{HTML}{166534}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  pdftitle={Project Title: Formal-Empirical Research Monograph},
+  pdfauthor={Author Name}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{law}{Boundary Law}
+
+\newcommand{\leanid}[1]{\texttt{\scriptsize\color{deep}#1}}
+\newcommand{\highlightbox}[2]{%
+  \par\smallskip\noindent
+  \fcolorbox{accent}{boxbg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      {\small\bfseries\color{accent}#1}\par\vspace{3pt}
+      #2
+    \end{minipage}%
+  }\par\smallskip
+}
+
+\title{\vspace{-1.6em}\textbf{\Large Project Title:\\[2pt]
+Empirical Boundary Laws, Machine-Checked Theorems, and Method}}
+
+\author{\textbf{Author Name}\\
+{\small Affiliation / Independent Researcher}\\
+{\footnotesize
+\href{https://github.com/OWNER/REPO}{\texttt{github.com/OWNER/REPO}} \;\;$\cdot$\;\;
+DOI: \texttt{TBD} \;\;$\cdot$\;\;
+Lean~4 (\texttt{0 sorry}, \texttt{0} custom axioms)
+}}
+
+\date{\small Month DD, YYYY \;\;$\cdot$\;\; Technical Report \texttt{v1.0.0} \;\;$\cdot$\;\; Apache-2.0}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{\large Abstract}\par\smallskip\noindent
+{\small State the hard operational problem, the strongest paired baseline, the main negative-result boundary laws discovered, the machine-checked formal theorems, the verified quantitative wins, and any residual open trade-offs honestly.}\par\medskip\hrule\medskip
+
+\section{Problem Formulation}
+\label{sec:problem}
+
+\highlightbox{Master Objective}{%
+\vspace{-4pt}
+\begin{equation}
+  \min_{\theta \in \mathcal{F}_{\le B}} \;\; \sup_{w \in \Delta^{C-1}} \sum_{c=1}^{C} w_c\, \mathcal{L}_c(\theta)
+  \label{eq:master}
+\end{equation}
+subject to channel-wise Pareto guards and execution invariants.
+}
+
+\section{Empirical Boundary Laws}
+\label{sec:laws}
+
+\begin{law}[Name of Verified Failure Mode]
+State the exact failure condition, observed magnitude from receipt \texttt{E01}, and algebraic root cause.
+\end{law}
+
+\section{Machine-Checked Formal Theory}
+\label{sec:formal}
+
+\begin{theorem}[Main Theorem Title]
+\noindent\leanid{theorem1a\_identifier}.\quad
+State assumptions cleanly over an ordered field $F$, followed by exact conclusions.
+\end{theorem}
+
+\section{Paired Empirical Verification \& Limitations}
+\label{sec:results}
+
+Report paired metrics, statistical power / Cantelli saturation analysis, and honest open problems.
+
+% Compile checklist:
+%   pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex  (run twice)
+%   Verify 0 Overfull \hbox and 0 hyperref warnings in .log
+%   Rasterize: pdftoppm -png -r 140 manuscript.pdf /tmp/pages/p
+%   Visually inspect EVERY rendered PNG page before shipping.
+
+\end{document}
